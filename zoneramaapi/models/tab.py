@@ -16,6 +16,43 @@ FIELD_MAP = {
 
 @dataclass(slots=True)
 class Tab:
+    """
+    Represents a tab (folder) in user's gallery.
+
+    Attributes:
+        id: Unique identifier for the tab.
+        account_id: Identifier of the tab's owner.
+        name: The display name of the tab.
+        rank: Sorting order.
+        secret: A unique token used for access when the tab is hidden.
+        password: Optional password string used to access the tab if locked.
+        password_hint: Optional hint for the tab's password.
+        is_password_protected: Flag indicating if a password is required to view the tab.
+        is_public: Flag indicating if the tab can be accessed without the secret token.
+        changed_at: Timestamp of the last modification.
+            None if just created.
+            Updated on:
+                - Rename
+                - Password protection change
+                - Visibility change
+                - Child album rename
+                - Child album password protection change
+                - Children sorting order change
+                - Move photo in or out of child album
+                - Create photo in child album
+                - Delete photo in child album
+                - Set (main) cover photo for child album
+                - Child album description change
+            Not updated on:
+                - Change to tab sorting order
+                - Move album in or out
+                - (Empty) child album creation
+                - Child album URL change
+                - Child album secondary cover photo change
+        type: 'Normal' for a typical tab.
+        page_url: URL for web access.
+    """
+
     id: TabID
     account_id: AccountID
     name: str
@@ -25,7 +62,7 @@ class Tab:
     password_hint: str | None
     is_password_protected: bool
     is_public: bool
-    changed_at: datetime
+    changed_at: datetime | None
     type: str
     page_url: str
 

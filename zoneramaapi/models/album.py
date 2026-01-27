@@ -29,6 +29,64 @@ FIELD_MAP = {
 
 @dataclass(slots=True)
 class Album:
+    """
+    Represents an album in user's gallery.
+
+    Attributes:
+        id: Unique identifier for the album.
+        parent_id: ???
+        account_id: Identifier of the tab's owner.
+        cover_photo_id: Identifier of the cover photo.
+        name: The display name of the album.
+        created_at: Timestamp of the album creation.
+        changed_at: Timestamp of the last modification.
+            Updated on:
+                - Rename
+                - Password protection change
+                - Photo sorting order change
+                - Move photo in or out
+                - Create photo
+                - Delete photo
+                - Set (main) cover photo
+                - Album description change
+            Not updated on:
+                - Album tab change
+                - Album sorting order change
+                - Album URL change
+                - Album secondary cover photo change
+        updated_at: Timestamp of the last update.
+            None if just created.
+            Updated on:
+                - ???
+        description: Optional text description of the album.
+        password: Optional password string used to access the album if locked
+        password_hint: Optional hint for the album's password.
+        secret: ???
+        is_public_list: ???
+        path_of_id: ???
+        path_of_name: ???
+        path_level: ???
+        protected: ???
+        longitude: ???
+        latitude: ???
+        tab_id: Identifier of the parent tab.
+        facebook_synced: ???
+        page_url: URL for web access.
+        cover_image_url: URL of the cover image. Requested width = 20000, height = 20000.
+        cover_image_pattern_url: URL of the cover image. Requested width = {width}, height = {height}.
+        is_password_protected: Flag indicating if a password is required to view the album.
+        is_private: ???
+        is_protected: ???
+        is_public: ???
+        is_secret: ???
+        type: 'Normal' for a typical album.
+        albums: ???
+        photos: Number of photos in the album.
+        size: ???
+        comments: ???
+        browse: ???
+        like: ???
+    """
     id: AlbumID
     parent_id: int | None
     account_id: AccountID
@@ -36,8 +94,8 @@ class Album:
     name: str
     created_at: datetime
     changed_at: datetime
-    updated_at: datetime
-    description: str
+    updated_at: datetime | None
+    description: str | None
     password: str | None
     password_hint: str | None
     secret: str
