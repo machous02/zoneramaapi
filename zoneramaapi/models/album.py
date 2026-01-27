@@ -3,6 +3,7 @@ from datetime import datetime, tzinfo
 
 from zoneramaapi.models.aliases import AccountID, AlbumID, PhotoID, TabID
 from zoneramaapi.models.enums import AlbumType
+from zoneramaapi.models.licence import Licence
 from zoneramaapi.models.utils import map_key, map_value
 
 FIELD_MAP = {
@@ -129,7 +130,7 @@ class Album:
     comments: int
     browse: int
     like: int
-    licence: dict
+    licence: Licence
     sorting: str
     watermark_text: str | None
     watermark_type: int
@@ -143,6 +144,9 @@ class Album:
 
         if "type" in mapped_data:
             mapped_data["type"] = AlbumType(mapped_data["type"])
+
+        if "licence" in mapped_data:
+            mapped_data["licence"] = Licence.from_api(mapped_data["licence"].__values__)
 
         return cls(**mapped_data)
 

@@ -2,6 +2,9 @@ from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from zoneramaapi.models.aliases import AccountID, AlbumID, TabID
+from zoneramaapi.models.licence import Licence
+from zoneramaapi.models.metadata import Metadata
+from zoneramaapi.models.alt_stream import AltStream
 from zoneramaapi.models.utils import map_key, map_value
 
 FIELD_MAP = {
@@ -56,20 +59,35 @@ class Photo:
     score_sum: int
     score_count: int
     score: float
-    metadata: dict
-    licence: dict
+    metadata: Metadata
+    licence: Licence
     MD5: str
-    alt_streams: list[dict]
+    alt_streams: list[AltStream]
     placeholder: bool
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Photo:
-        return cls(
-            **{
-                map_key(FIELD_MAP, k): map_value(v, timezone=timezone)
-                for k, v in data.items()
-            }
-        )
+        mapped_data = {
+            map_key(FIELD_MAP, k): map_value(v, timezone=timezone)
+            for k, v in data.items()
+        }
+
+        if "licence" in mapped_data:
+            mapped_data["licence"] = Licence.from_api(mapped_data["licence"].__values__)
+
+        if "metadata" in mapped_data:
+            mapped_data["metadata"] = Metadata.from_api(
+                mapped_data["metadata"].__values__
+            )
+
+        print(mapped_data["alt_streams"]["AltStream"])
+        if "alt_streams" in mapped_data:
+            mapped_data["alt_streams"] = [
+                AltStream.from_api(stream.__values__)
+                for stream in mapped_data["alt_streams"]["AltStream"]
+            ]
+
+        return cls(**mapped_data)
 
     def __repr__(self) -> str:
         return f"<Photo id={self.id} name={self.name!r}>"
