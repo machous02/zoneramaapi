@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from zoneramaapi.models.aliases import AccountID, AlbumID, PhotoID, TabID
+from zoneramaapi.models.enums import AlbumType
 from zoneramaapi.models.utils import map_key, map_value
 
 FIELD_MAP = {
@@ -91,6 +92,7 @@ class Album:
         watermark_text: Optional text used for watermarking photos.
         watermark_type: ???
     """
+
     id: AlbumID
     parent_id: int | None
     account_id: AccountID
@@ -120,7 +122,7 @@ class Album:
     is_protected: bool
     is_public: bool
     is_secret: bool
-    type: str
+    type: AlbumType
     albums: int
     photos: int
     size: int
@@ -134,12 +136,15 @@ class Album:
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Album:
-        return cls(
-            **{
-                map_key(FIELD_MAP, k): map_value(v, timezone=timezone)
-                for k, v in data.items()
-            }
-        )
+        mapped_data = {
+            map_key(FIELD_MAP, k): map_value(v, timezone=timezone)
+            for k, v in data.items()
+        }
+
+        if "type" in mapped_data:
+            mapped_data["type"] = AlbumType(mapped_data["type"])
+
+        return cls(**mapped_data)
 
     def __repr__(self) -> str:
         return f"<Album id={self.id} name={self.name!r}>"

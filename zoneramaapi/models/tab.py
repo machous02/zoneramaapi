@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from zoneramaapi.models.aliases import AccountID, TabID
+from zoneramaapi.models.enums import TabType
 from zoneramaapi.models.utils import map_key, map_value
 
 FIELD_MAP = {
@@ -64,18 +65,21 @@ class Tab:
     is_password_protected: bool
     is_public: bool
     changed_at: datetime | None
-    type: str
+    type: TabType
     page_url: str
     sorting: str
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Tab:
-        return cls(
-            **{
-                map_key(FIELD_MAP, k): map_value(v, timezone=timezone)
-                for k, v in data.items()
-            }
-        )
+        mapped_data = {
+            map_key(FIELD_MAP, k): map_value(v, timezone=timezone)
+            for k, v in data.items()
+        }
+
+        if "type" in mapped_data:
+            mapped_data["type"] = TabType(mapped_data["type"])
+
+        return cls(**mapped_data)
 
     def __repr__(self) -> str:
         return f"<Tab id={self.id} name={self.name!r}>"
