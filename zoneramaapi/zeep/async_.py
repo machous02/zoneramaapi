@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import httpx
 from zeep import AsyncClient
 from zeep.transports import AsyncTransport
@@ -10,6 +12,7 @@ class ZeepAsyncClients:
     _transport: AsyncTransport
     api: AsyncClient
     data: AsyncClient
+    zpsx: AsyncClient
     _closed: bool
 
     def __init__(self):
@@ -23,6 +26,11 @@ class ZeepAsyncClients:
 
         self.data = AsyncClient(
             wsdl=DATASERVICE_WSDL_URL,
+            transport=self._transport,
+        )
+
+        self.zpsx = AsyncClient(
+            wsdl=str(Path(__file__).parent / "wsdl" / "zpsx.wsdl"),
             transport=self._transport,
         )
 

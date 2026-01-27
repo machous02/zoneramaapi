@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import requests
 from zeep import Client
 from zeep.transports import Transport
@@ -10,6 +12,7 @@ class ZeepSyncClients:
     _transport: Transport
     api: Client
     data: Client
+    zpsx: Client
     _closed: bool
 
     def __init__(self):
@@ -23,6 +26,11 @@ class ZeepSyncClients:
 
         self.data = Client(
             wsdl=DATASERVICE_WSDL_URL,
+            transport=self._transport,
+        )
+
+        self.zpsx = Client(
+            wsdl=str(Path(__file__).parent / "wsdl" / "zpsx.wsdl"),
             transport=self._transport,
         )
 

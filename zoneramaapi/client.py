@@ -6,7 +6,7 @@ from zoneramaapi.mixins.album import AlbumMixin
 from zoneramaapi.mixins.photo import PhotoMixin
 from zoneramaapi.mixins.tab import TabMixin
 from zoneramaapi.models.aliases import AccountID
-from zoneramaapi.zeep.common import ServiceProxy, raise_for_error
+from zoneramaapi.zeep.common import ServiceProxy
 from zoneramaapi.zeep.sync import ZeepSyncClients
 
 
@@ -18,6 +18,7 @@ class ZoneramaClient(AccountMixin, AlbumMixin, PhotoMixin, TabMixin):
     def __init__(self):
         self._zeep = ZeepSyncClients()
         self.logged_in_as = None
+        self.timezone = None
 
     def __enter__(self):
         self._zeep.__enter__()
@@ -70,3 +71,7 @@ class ZoneramaClient(AccountMixin, AlbumMixin, PhotoMixin, TabMixin):
     @property
     def _data_service(self) -> ServiceProxy:  # type: ignore
         return self._zeep.data.service
+
+    @property
+    def _zpsx_service(self) -> ServiceProxy:  # type: ignore
+        return self._zeep.zpsx.service

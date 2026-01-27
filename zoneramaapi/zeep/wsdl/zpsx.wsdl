@@ -1,0 +1,1756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://zonerama.com/services/zpsx"
+    xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:zlib="http://schemas.datacontract.org/2004/07/ZoneramaLib.Web.Services.Wcf"
+    xmlns:msoa="http://schemas.microsoft.com/2003/10/Serialization/Arrays"
+    targetNamespace="http://zonerama.com/services/zpsx"
+>
+
+    <!-- ===================================================== -->
+    <!-- TYPES -->
+    <!-- ===================================================== -->
+    <wsdl:types>
+
+        <xsd:schema
+            targetNamespace="http://schemas.datacontract.org/2004/07/ZoneramaLib.Web.Services.Wcf"
+            elementFormDefault="qualified">
+
+            <xsd:simpleType name="guid">
+                <xsd:restriction base="xsd:string">
+                    <xsd:pattern
+                        value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}" />
+                </xsd:restriction>
+            </xsd:simpleType>
+
+            <!-- ENUMS -->
+            <xsd:simpleType name="TabType">
+                <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="Normal" />
+                    <xsd:enumeration value="Cloud" />
+                </xsd:restriction>
+            </xsd:simpleType>
+
+            <xsd:simpleType name="AlbumType">
+                <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="Normal" />
+                    <xsd:enumeration value="MobileDevices" />
+                    <xsd:enumeration value="UncompleteAlbum" />
+                    <xsd:enumeration value="SlideOnProfile" />
+                    <xsd:enumeration value="Isolated" />
+                    <xsd:enumeration value="UncompleteAlbumGuest" />
+                </xsd:restriction>
+            </xsd:simpleType>
+
+            <xsd:simpleType name="Video.State">
+                <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="InQueue" />
+                    <xsd:enumeration value="Failed" />
+                    <xsd:enumeration value="Ready" />
+                </xsd:restriction>
+            </xsd:simpleType>
+
+            <!-- OBJECTS -->
+            <xsd:complexType name="Account">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Albums" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="AvatarUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ChangeAvatar" nillable="true"
+                        type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Changed" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Country" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Domain" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="EMail" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="FullName" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Inserted" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Language" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="LastAccess" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Likes" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="MaxAlbums" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="MaxPhotos" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="MaxSize" type="xsd:long" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PageUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Photos" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="ProfilePhotoUrl" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Size" type="xsd:long" />
+                    <xsd:element minOccurs="0" name="Text" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ZAID" type="xsd:int" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Tab">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="AccountID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Changed" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="ID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="IsPasswordProtected" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PageUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Public" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Pwd" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PwdHelp" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Rank" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Secret" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Sorting" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Type" type="TabType" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Album">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="AccountID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Albums" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Browse" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Changed" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Comments" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="FacebookSynced" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="ID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="ImagePatternUrl" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ImageUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Inserted" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="IsPasswordProtected" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsPrivate" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsProtected" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsPublic" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsSecret" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Latitude" nillable="true" type="xsd:double" />
+                    <xsd:element minOccurs="0" name="Licence" nillable="true" type="Licence" />
+                    <xsd:element minOccurs="0" name="Like" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Longitude" nillable="true" type="xsd:double" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PageUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ParentID" nillable="true" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="PathLevel" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="PathOfID" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PathOfName" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PhotoID" nillable="true" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Photos" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Protected" nillable="true" type="guid" />
+                    <xsd:element minOccurs="0" name="PublicList" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Pwd" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PwdHelp" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Secret" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Size" type="xsd:long" />
+                    <xsd:element minOccurs="0" name="Sorting" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="TabID" nillable="true" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Text" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Type" type="AlbumType" />
+                    <xsd:element minOccurs="0" name="Updated" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="WatermarkText" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="WatermarkType" type="xsd:int" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Licence">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="CC" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="EnableCommercial" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="EnableDownload" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="EnableModification" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Photo">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="AccountID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="AlbumID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="AltStreams" nillable="true"
+                        type="ArrayOfAltStream" />
+                    <xsd:element minOccurs="0" name="Browse" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Changed" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Comments" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Height" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="ID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="ImagePatternUrl" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ImageUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Inserted" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="IsPasswordProtected" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsPrivate" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsProtected" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsPublic" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="IsSecret" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Latitude" nillable="true" type="xsd:double" />
+                    <xsd:element minOccurs="0" name="Licence" nillable="true" type="Licence" />
+                    <xsd:element minOccurs="0" name="Like" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Longitude" nillable="true" type="xsd:double" />
+                    <xsd:element minOccurs="0" name="MD5Hash" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="MediaType" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Metadata" nillable="true" type="Metadata" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="OriginalImageUrl" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PageUrl" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PathLevel" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="PathOfID" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="PathOfName" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Placeholder" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Protected" nillable="true" type="guid" />
+                    <xsd:element minOccurs="0" name="PublicList" type="xsd:boolean" />
+                    <xsd:element minOccurs="0" name="Pwd" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="RotateFlip" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Score" type="xsd:double" />
+                    <xsd:element minOccurs="0" name="ScoreCount" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="ScoreSum" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Secret" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Size" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Text" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Timestamp" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Width" type="xsd:int" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="AltStream">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Size" type="xsd:long" />
+                    <xsd:element minOccurs="0" name="Url" nillable="true" type="xsd:string" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Metadata">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Aperture" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Author" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="CamHWMaker" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="CamHWModel" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Created" nillable="true" type="xsd:dateTime" />
+                    <xsd:element minOccurs="0" name="Description" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ExposureTime" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="FlashType" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="FocalLength" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="FocalLength35" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="FocalLengthRange" nillable="true"
+                        type="xsd:string" />
+                    <xsd:element minOccurs="0" name="ISO" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Keywords" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Id_Name">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="ID" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Video">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Length" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Status" type="Video.State" />
+                    <xsd:element minOccurs="0" name="Streams" nillable="true"
+                        type="ArrayOfVideoStream" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="VideoStream">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Bitrate" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Height" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Name" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Size" type="xsd:int" />
+                    <xsd:element minOccurs="0" name="Url" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Width" type="xsd:int" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <!-- ARRAYS -->
+            <xsd:complexType name="ArrayOfAltStream">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="AltStream"
+                        nillable="true"
+                        type="AltStream" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfId_Name">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="Id_Name" nillable="true"
+                        type="Id_Name" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfPhoto">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="Photo" nillable="true"
+                        type="Photo" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+
+            <xsd:complexType name="ArrayOfAlbum">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="Album" nillable="true"
+                        type="Album" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfTab">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="Tab" nillable="true"
+                        type="Tab" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfVideoStream">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="VideoStream"
+                        nillable="true" type="VideoStream" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfInt">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="int" nillable="true"
+                        type="xsd:int" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <!-- RESPONSES -->
+            <xsd:complexType name="EmptyResponse">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfArrayOfId_Name">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true"
+                        type="ArrayOfId_Name" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfAccount">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="Account" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfTab">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="Tab" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfAlbum">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="Album" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfPhoto">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="Photo" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfString">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfArrayOfAlbum">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="ArrayOfAlbum" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfArrayOfTab">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="ArrayOfTab" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfVideo">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="Video" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfArrayOfPhoto">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true" type="ArrayOfPhoto" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfArrayOfVideoStream">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true"
+                        type="ArrayOfVideoStream" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ResponseOfArrayOfString">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Message" nillable="true" type="xsd:string" />
+                    <xsd:element minOccurs="0" name="Result" nillable="true"
+                        type="msoa:ArrayOfstring" />
+                    <xsd:element minOccurs="0" name="Success" type="xsd:boolean" />
+                </xsd:sequence>
+            </xsd:complexType>
+
+        </xsd:schema>
+
+        <!-- Request / response wrappers -->
+        <xsd:schema targetNamespace="http://zonerama.com/services/zpsx"
+            elementFormDefault="qualified">
+
+            <xsd:element name="Login">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="token" nillable="true" type="xsd:string" />
+                        <xsd:element minOccurs="0" name="culture" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="LoginResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="LoginResult" nillable="true"
+                            type="zlib:ResponseOfAccount" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="CreateTab">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CreateTabResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="CreateTabResult" nillable="true"
+                            type="zlib:ResponseOfTab" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="CreateAlbum">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CreateAlbumResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="CreateAlbumResult" nillable="true"
+                            type="zlib:ResponseOfAlbum" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="RenamePhoto">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="RenamePhotoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="RenamePhotoResult" nillable="true"
+                            type="zlib:ResponseOfPhoto" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="RenameAlbum">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="RenameAlbumResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="RenameAlbumResult" nillable="true"
+                            type="zlib:ResponseOfAlbum" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="RenameTab">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="RenameTabResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="RenameTabResult" nillable="true"
+                            type="zlib:ResponseOfTab" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="HideTab">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="value" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="HideTabResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="HideTabResult" nillable="true"
+                            type="zlib:ResponseOfTab" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="DeleteAlbum">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="DeleteAlbumResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="DeleteAlbumResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="DeleteTab">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="DeleteTabResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="DeleteTabResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="DeletePhoto">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="DeletePhotoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="DeletePhotoResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SortTabsCustom">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="sorted" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                        <xsd:element minOccurs="0" name="newToEnd" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SortTabsCustomResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SortTabsCustomResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SortAlbumsCustom">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="sorted" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                        <xsd:element minOccurs="0" name="newToEnd" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SortAlbumsCustomResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SortAlbumsCustomResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SortAlbumsByKey">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="key" nillable="true" type="xsd:string" />
+                        <xsd:element minOccurs="0" name="desc" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SortAlbumsByKeyResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SortAlbumsByKeyResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SortPhotosCustom">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="sorted" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                        <xsd:element minOccurs="0" name="newToEnd" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SortPhotosCustomResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SortPhotosCustomResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SortPhotosByKey">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="key" nillable="true" type="xsd:string" />
+                        <xsd:element minOccurs="0" name="desc" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SortPhotosByKeyResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SortPhotosByKeyResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="MovePhotos">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="MovePhotosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="MovePhotosResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfId_Name" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="MoveAlbums">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="MoveAlbumsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="MoveAlbumsResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfId_Name" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="CopyPhotos">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CopyPhotosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="CopyPhotosResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfId_Name" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="UpdateAlbumCover">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="UpdateAlbumCoverResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="UpdateAlbumCoverResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="LoginToMobilePhotos">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="token" nillable="true" type="xsd:string" />
+                        <xsd:element minOccurs="0" name="culture" nillable="true" type="xsd:string" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="LoginToMobilePhotosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="LoginToMobilePhotosResult" nillable="true"
+                            type="zlib:ResponseOfAccount" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetMobilePhotos">
+                <xsd:complexType>
+                    <xsd:sequence />
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetMobilePhotosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetMobilePhotosResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfPhoto" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SortMobilePhotosByKey">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="key" nillable="true" type="xsd:string" />
+                        <xsd:element minOccurs="0" name="desc" type="xsd:boolean" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SortMobilePhotosByKeyResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SortMobilePhotosByKeyResult"
+                            nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetMobilePhotosSorting">
+                <xsd:complexType>
+                    <xsd:sequence />
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetMobilePhotosSortingResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetMobilePhotosSortingResult"
+                            nillable="true"
+                            type="zlib:ResponseOfString" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetAccount">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="id" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetAccountResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetAccountResult" nillable="true"
+                            type="zlib:ResponseOfAccount" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetAlbum">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="id" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetAlbumResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetAlbumResult" nillable="true"
+                            type="zlib:ResponseOfAlbum" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetPhoto">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="id" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetPhotoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetPhotoResult" nillable="true"
+                            type="zlib:ResponseOfPhoto" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetAlbumsInTab">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="tabId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetAlbumsInTabResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetAlbumsInTabResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfAlbum" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetPhotos">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetPhotosResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetPhotosResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfPhoto" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetTab">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="id" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetTabResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetTabResult" nillable="true"
+                            type="zlib:ResponseOfTab" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetTabs">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="accountId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetTabsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetTabsResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfTab" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetVideo">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetVideoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetVideoResult" nillable="true"
+                            type="zlib:ResponseOfVideo" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetVideoStreams">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetVideoStreamsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="GetVideoStreamsResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfVideoStream" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="FixOrderAfterParallelUpload">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="albumId" type="xsd:int" />
+                        <xsd:element minOccurs="0" name="photos" nillable="true"
+                            type="zlib:ArrayOfInt" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="FixOrderAfterParallelUploadResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="FixOrderAfterParallelUploadResult"
+                            nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="DevelopPhoto">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="photoId" type="xsd:int" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="DevelopPhotoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="DevelopPhotoResult" nillable="true"
+                            type="zlib:EmptyResponse" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="SupportedFormats">
+                <xsd:complexType>
+                    <xsd:sequence />
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SupportedFormatsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element minOccurs="0" name="SupportedFormatsResult" nillable="true"
+                            type="zlib:ResponseOfArrayOfString" />
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+
+        <!-- Substitute for missing microsoft namespace -->
+        <xsd:schema targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"
+            elementFormDefault="qualified">
+            <xsd:complexType name="ArrayOfstring">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" maxOccurs="unbounded" name="string"
+                        nillable="true" type="xsd:string" />
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:element name="ArrayOfstring" nillable="true" type="msoa:ArrayOfstring" />
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- ===================================================== -->
+    <!-- MESSAGES -->
+    <!-- ===================================================== -->
+    <wsdl:message name="LoginInput">
+        <wsdl:part name="parameters" element="tns:Login" />
+    </wsdl:message>
+    <wsdl:message name="LoginOutput">
+        <wsdl:part name="parameters" element="tns:LoginResponse" />
+    </wsdl:message>
+    <wsdl:message name="CreateTabInput">
+        <wsdl:part name="parameters" element="tns:CreateTab" />
+    </wsdl:message>
+    <wsdl:message name="CreateTabOutput">
+        <wsdl:part name="parameters" element="tns:CreateTabResponse" />
+    </wsdl:message>
+    <wsdl:message name="CreateAlbumInput">
+        <wsdl:part name="parameters" element="tns:CreateAlbum" />
+    </wsdl:message>
+    <wsdl:message name="CreateAlbumOutput">
+        <wsdl:part name="parameters" element="tns:CreateAlbumResponse" />
+    </wsdl:message>
+    <wsdl:message name="RenamePhotoInput">
+        <wsdl:part name="parameters" element="tns:RenamePhoto" />
+    </wsdl:message>
+    <wsdl:message name="RenamePhotoOutput">
+        <wsdl:part name="parameters" element="tns:RenamePhotoResponse" />
+    </wsdl:message>
+    <wsdl:message name="RenameAlbumInput">
+        <wsdl:part name="parameters" element="tns:RenameAlbum" />
+    </wsdl:message>
+    <wsdl:message name="RenameAlbumOutput">
+        <wsdl:part name="parameters" element="tns:RenameAlbumResponse" />
+    </wsdl:message>
+    <wsdl:message name="RenameTabInput">
+        <wsdl:part name="parameters" element="tns:RenameTab" />
+    </wsdl:message>
+    <wsdl:message name="RenameTabOutput">
+        <wsdl:part name="parameters" element="tns:RenameTabResponse" />
+    </wsdl:message>
+    <wsdl:message name="HideTabInput">
+        <wsdl:part name="parameters" element="tns:HideTab" />
+    </wsdl:message>
+    <wsdl:message name="HideTabOutput">
+        <wsdl:part name="parameters" element="tns:HideTabResponse" />
+    </wsdl:message>
+    <wsdl:message name="DeleteAlbumInput">
+        <wsdl:part name="parameters" element="tns:DeleteAlbum" />
+    </wsdl:message>
+    <wsdl:message name="DeleteAlbumOutput">
+        <wsdl:part name="parameters" element="tns:DeleteAlbumResponse" />
+    </wsdl:message>
+    <wsdl:message name="DeleteTabInput">
+        <wsdl:part name="parameters" element="tns:DeleteTab" />
+    </wsdl:message>
+    <wsdl:message name="DeleteTabOutput">
+        <wsdl:part name="parameters" element="tns:DeleteTabResponse" />
+    </wsdl:message>
+    <wsdl:message name="DeletePhotoInput">
+        <wsdl:part name="parameters" element="tns:DeletePhoto" />
+    </wsdl:message>
+    <wsdl:message name="DeletePhotoOutput">
+        <wsdl:part name="parameters" element="tns:DeletePhotoResponse" />
+    </wsdl:message>
+    <wsdl:message name="SortTabsCustomInput">
+        <wsdl:part name="parameters" element="tns:SortTabsCustom" />
+    </wsdl:message>
+    <wsdl:message name="SortTabsCustomOutput">
+        <wsdl:part name="parameters" element="tns:SortTabsCustomResponse" />
+    </wsdl:message>
+    <wsdl:message name="SortAlbumsCustomInput">
+        <wsdl:part name="parameters" element="tns:SortAlbumsCustom" />
+    </wsdl:message>
+    <wsdl:message name="SortAlbumsCustomOutput">
+        <wsdl:part name="parameters" element="tns:SortAlbumsCustomResponse" />
+    </wsdl:message>
+    <wsdl:message name="SortAlbumsByKeyInput">
+        <wsdl:part name="parameters" element="tns:SortAlbumsByKey" />
+    </wsdl:message>
+    <wsdl:message name="SortAlbumsByKeyOutput">
+        <wsdl:part name="parameters" element="tns:SortAlbumsByKeyResponse" />
+    </wsdl:message>
+    <wsdl:message name="SortPhotosCustomInput">
+        <wsdl:part name="parameters" element="tns:SortPhotosCustom" />
+    </wsdl:message>
+    <wsdl:message name="SortPhotosCustomOutput">
+        <wsdl:part name="parameters" element="tns:SortPhotosCustomResponse" />
+    </wsdl:message>
+    <wsdl:message name="SortPhotosByKeyInput">
+        <wsdl:part name="parameters" element="tns:SortPhotosByKey" />
+    </wsdl:message>
+    <wsdl:message name="SortPhotosByKeyOutput">
+        <wsdl:part name="parameters" element="tns:SortPhotosByKeyResponse" />
+    </wsdl:message>
+    <wsdl:message name="MovePhotosInput">
+        <wsdl:part name="parameters" element="tns:MovePhotos" />
+    </wsdl:message>
+    <wsdl:message name="MovePhotosOutput">
+        <wsdl:part name="parameters" element="tns:MovePhotosResponse" />
+    </wsdl:message>
+    <wsdl:message name="MoveAlbumsInput">
+        <wsdl:part name="parameters" element="tns:MoveAlbums" />
+    </wsdl:message>
+    <wsdl:message name="MoveAlbumsOutput">
+        <wsdl:part name="parameters" element="tns:MoveAlbumsResponse" />
+    </wsdl:message>
+    <wsdl:message name="CopyPhotosInput">
+        <wsdl:part name="parameters" element="tns:CopyPhotos" />
+    </wsdl:message>
+    <wsdl:message name="CopyPhotosOutput">
+        <wsdl:part name="parameters" element="tns:CopyPhotosResponse" />
+    </wsdl:message>
+    <wsdl:message name="UpdateAlbumCoverInput">
+        <wsdl:part name="parameters" element="tns:UpdateAlbumCover" />
+    </wsdl:message>
+    <wsdl:message name="UpdateAlbumCoverOutput">
+        <wsdl:part name="parameters" element="tns:UpdateAlbumCoverResponse" />
+    </wsdl:message>
+    <wsdl:message name="LoginToMobilePhotosInput">
+        <wsdl:part name="parameters" element="tns:LoginToMobilePhotos" />
+    </wsdl:message>
+    <wsdl:message name="LoginToMobilePhotosOutput">
+        <wsdl:part name="parameters" element="tns:LoginToMobilePhotosResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetMobilePhotosInput">
+        <wsdl:part name="parameters" element="tns:GetMobilePhotos" />
+    </wsdl:message>
+    <wsdl:message name="GetMobilePhotosOutput">
+        <wsdl:part name="parameters" element="tns:GetMobilePhotosResponse" />
+    </wsdl:message>
+    <wsdl:message name="SortMobilePhotosByKeyInput">
+        <wsdl:part name="parameters" element="tns:SortMobilePhotosByKey" />
+    </wsdl:message>
+    <wsdl:message name="SortMobilePhotosByKeyOutput">
+        <wsdl:part name="parameters" element="tns:SortMobilePhotosByKeyResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetMobilePhotosSortingInput">
+        <wsdl:part name="parameters" element="tns:GetMobilePhotosSorting" />
+    </wsdl:message>
+    <wsdl:message name="GetMobilePhotosSortingOutput">
+        <wsdl:part name="parameters" element="tns:GetMobilePhotosSortingResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetAccountInput">
+        <wsdl:part name="parameters" element="tns:GetAccount" />
+    </wsdl:message>
+    <wsdl:message name="GetAccountOutput">
+        <wsdl:part name="parameters" element="tns:GetAccountResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetAlbumInput">
+        <wsdl:part name="parameters" element="tns:GetAlbum" />
+    </wsdl:message>
+    <wsdl:message name="GetAlbumOutput">
+        <wsdl:part name="parameters" element="tns:GetAlbumResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetPhotoInput">
+        <wsdl:part name="parameters" element="tns:GetPhoto" />
+    </wsdl:message>
+    <wsdl:message name="GetPhotoOutput">
+        <wsdl:part name="parameters" element="tns:GetPhotoResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetAlbumsInTabInput">
+        <wsdl:part name="parameters" element="tns:GetAlbumsInTab" />
+    </wsdl:message>
+    <wsdl:message name="GetAlbumsInTabOutput">
+        <wsdl:part name="parameters" element="tns:GetAlbumsInTabResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetPhotosInput">
+        <wsdl:part name="parameters" element="tns:GetPhotos" />
+    </wsdl:message>
+    <wsdl:message name="GetPhotosOutput">
+        <wsdl:part name="parameters" element="tns:GetPhotosResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetTabInput">
+        <wsdl:part name="parameters" element="tns:GetTab" />
+    </wsdl:message>
+    <wsdl:message name="GetTabOutput">
+        <wsdl:part name="parameters" element="tns:GetTabResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetTabsInput">
+        <wsdl:part name="parameters" element="tns:GetTabs" />
+    </wsdl:message>
+    <wsdl:message name="GetTabsOutput">
+        <wsdl:part name="parameters" element="tns:GetTabsResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetVideoInput">
+        <wsdl:part name="parameters" element="tns:GetVideo" />
+    </wsdl:message>
+    <wsdl:message name="GetVideoOutput">
+        <wsdl:part name="parameters" element="tns:GetVideoResponse" />
+    </wsdl:message>
+    <wsdl:message name="GetVideoStreamsInput">
+        <wsdl:part name="parameters" element="tns:GetVideoStreams" />
+    </wsdl:message>
+    <wsdl:message name="GetVideoStreamsOutput">
+        <wsdl:part name="parameters" element="tns:GetVideoStreamsResponse" />
+    </wsdl:message>
+    <wsdl:message name="FixOrderAfterParallelUploadInput">
+        <wsdl:part name="parameters" element="tns:FixOrderAfterParallelUpload" />
+    </wsdl:message>
+    <wsdl:message name="FixOrderAfterParallelUploadOutput">
+        <wsdl:part name="parameters" element="tns:FixOrderAfterParallelUploadResponse" />
+    </wsdl:message>
+    <wsdl:message name="DevelopPhotoInput">
+        <wsdl:part name="parameters" element="tns:DevelopPhoto" />
+    </wsdl:message>
+    <wsdl:message name="DevelopPhotoOutput">
+        <wsdl:part name="parameters" element="tns:DevelopPhotoResponse" />
+    </wsdl:message>
+    <wsdl:message name="SupportedFormatsInput">
+        <wsdl:part name="parameters" element="tns:SupportedFormats" />
+    </wsdl:message>
+    <wsdl:message name="SupportedFormatsOutput">
+        <wsdl:part name="parameters" element="tns:SupportedFormatsResponse" />
+    </wsdl:message>
+
+    <!-- ===================================================== -->
+    <!-- OPERATIONS -->
+    <!-- ===================================================== -->
+    <wsdl:portType name="ApiService3">
+        <wsdl:operation name="Login">
+            <wsdl:input message="tns:LoginInput" />
+            <wsdl:output message="tns:LoginOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="CreateTab">
+            <wsdl:input message="tns:CreateTabInput" />
+            <wsdl:output message="tns:CreateTabOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="CreateAlbum">
+            <wsdl:input message="tns:CreateAlbumInput" />
+            <wsdl:output message="tns:CreateAlbumOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="RenamePhoto">
+            <wsdl:input message="tns:RenamePhotoInput" />
+            <wsdl:output message="tns:RenamePhotoOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="RenameAlbum">
+            <wsdl:input message="tns:RenameAlbumInput" />
+            <wsdl:output message="tns:RenameAlbumOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="RenameTab">
+            <wsdl:input message="tns:RenameTabInput" />
+            <wsdl:output message="tns:RenameTabOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="HideTab">
+            <wsdl:input message="tns:HideTabInput" />
+            <wsdl:output message="tns:HideTabOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="DeleteAlbum">
+            <wsdl:input message="tns:DeleteAlbumInput" />
+            <wsdl:output message="tns:DeleteAlbumOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="DeleteTab">
+            <wsdl:input message="tns:DeleteTabInput" />
+            <wsdl:output message="tns:DeleteTabOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="DeletePhoto">
+            <wsdl:input message="tns:DeletePhotoInput" />
+            <wsdl:output message="tns:DeletePhotoOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SortTabsCustom">
+            <wsdl:input message="tns:SortTabsCustomInput" />
+            <wsdl:output message="tns:SortTabsCustomOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SortAlbumsCustom">
+            <wsdl:input message="tns:SortAlbumsCustomInput" />
+            <wsdl:output message="tns:SortAlbumsCustomOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SortAlbumsByKey">
+            <wsdl:input message="tns:SortAlbumsByKeyInput" />
+            <wsdl:output message="tns:SortAlbumsByKeyOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SortPhotosCustom">
+            <wsdl:input message="tns:SortPhotosCustomInput" />
+            <wsdl:output message="tns:SortPhotosCustomOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SortPhotosByKey">
+            <wsdl:input message="tns:SortPhotosByKeyInput" />
+            <wsdl:output message="tns:SortPhotosByKeyOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="MovePhotos">
+            <wsdl:input message="tns:MovePhotosInput" />
+            <wsdl:output message="tns:MovePhotosOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="MoveAlbums">
+            <wsdl:input message="tns:MoveAlbumsInput" />
+            <wsdl:output message="tns:MoveAlbumsOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="CopyPhotos">
+            <wsdl:input message="tns:CopyPhotosInput" />
+            <wsdl:output message="tns:CopyPhotosOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="UpdateAlbumCover">
+            <wsdl:input message="tns:UpdateAlbumCoverInput" />
+            <wsdl:output message="tns:UpdateAlbumCoverOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="LoginToMobilePhotos">
+            <wsdl:input message="tns:LoginToMobilePhotosInput" />
+            <wsdl:output message="tns:LoginToMobilePhotosOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetMobilePhotos">
+            <wsdl:input message="tns:GetMobilePhotosInput" />
+            <wsdl:output message="tns:GetMobilePhotosOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SortMobilePhotosByKey">
+            <wsdl:input message="tns:SortMobilePhotosByKeyInput" />
+            <wsdl:output message="tns:SortMobilePhotosByKeyOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetMobilePhotosSorting">
+            <wsdl:input message="tns:GetMobilePhotosSortingInput" />
+            <wsdl:output message="tns:GetMobilePhotosSortingOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetAccount">
+            <wsdl:input message="tns:GetAccountInput" />
+            <wsdl:output message="tns:GetAccountOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetAlbum">
+            <wsdl:input message="tns:GetAlbumInput" />
+            <wsdl:output message="tns:GetAlbumOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetPhoto">
+            <wsdl:input message="tns:GetPhotoInput" />
+            <wsdl:output message="tns:GetPhotoOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetAlbumsInTab">
+            <wsdl:input message="tns:GetAlbumsInTabInput" />
+            <wsdl:output message="tns:GetAlbumsInTabOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetPhotos">
+            <wsdl:input message="tns:GetPhotosInput" />
+            <wsdl:output message="tns:GetPhotosOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetTab">
+            <wsdl:input message="tns:GetTabInput" />
+            <wsdl:output message="tns:GetTabOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetTabs">
+            <wsdl:input message="tns:GetTabsInput" />
+            <wsdl:output message="tns:GetTabsOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetVideo">
+            <wsdl:input message="tns:GetVideoInput" />
+            <wsdl:output message="tns:GetVideoOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="GetVideoStreams">
+            <wsdl:input message="tns:GetVideoStreamsInput" />
+            <wsdl:output message="tns:GetVideoStreamsOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="FixOrderAfterParallelUpload">
+            <wsdl:input message="tns:FixOrderAfterParallelUploadInput" />
+            <wsdl:output message="tns:FixOrderAfterParallelUploadOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="DevelopPhoto">
+            <wsdl:input message="tns:DevelopPhotoInput" />
+            <wsdl:output message="tns:DevelopPhotoOutput" />
+        </wsdl:operation>
+        <wsdl:operation name="SupportedFormats">
+            <wsdl:input message="tns:SupportedFormatsInput" />
+            <wsdl:output message="tns:SupportedFormatsOutput" />
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!-- ===================================================== -->
+    <!-- BINDINGS -->
+    <!-- ===================================================== -->
+    <wsdl:binding name="BasicHttpBinding_ApiService3"
+        type="tns:ApiService3">
+        <soap:binding
+            style="document"
+            transport="http://schemas.xmlsoap.org/soap/http" />
+        <wsdl:operation name="Login">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/Login" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="CreateTab">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/CreateTab" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="CreateAlbum">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/CreateAlbum" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="RenamePhoto">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/RenamePhoto" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="RenameAlbum">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/RenameAlbum" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="RenameTab">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/RenameTab" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="HideTab">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/HideTab" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="DeleteAlbum">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/DeleteAlbum" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="DeleteTab">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/DeleteTab" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="DeletePhoto">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/DeletePhoto" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SortTabsCustom">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SortTabsCustom" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SortAlbumsCustom">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SortAlbumsCustom" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SortAlbumsByKey">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SortAlbumsByKey" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SortPhotosCustom">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SortPhotosCustom" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SortPhotosByKey">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SortPhotosByKey" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="MovePhotos">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/MovePhotos" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="MoveAlbums">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/MoveAlbums" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="CopyPhotos">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/CopyPhotos" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="UpdateAlbumCover">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/UpdateAlbumCover" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="LoginToMobilePhotos">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/LoginToMobilePhotos" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetMobilePhotos">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/GetMobilePhotos" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SortMobilePhotosByKey">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SortMobilePhotosByKey" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetMobilePhotosSorting">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/GetMobilePhotosSorting" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetAccount">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetAccount" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetAlbum">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetAlbum" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetPhoto">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetPhoto" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetAlbumsInTab">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/GetAlbumsInTab" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetPhotos">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetPhotos" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetTab">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetTab" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetTabs">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetTabs" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetVideo">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/GetVideo" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetVideoStreams">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/GetVideoStreams" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="FixOrderAfterParallelUpload">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/FixOrderAfterParallelUpload" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="DevelopPhoto">
+            <soap:operation soapAction="http://zonerama.com/services/zpsx/IApiService3/DevelopPhoto" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SupportedFormats">
+            <soap:operation
+                soapAction="http://zonerama.com/services/zpsx/IApiService3/SupportedFormats" />
+            <wsdl:input>
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!-- ===================================================== -->
+    <!-- SERVICE -->
+    <!-- ===================================================== -->
+    <wsdl:service name="ApiService3">
+        <wsdl:port name="ApiService3Port"
+            binding="tns:BasicHttpBinding_ApiService3">
+            <soap:address
+                location="http://api.zonerama.com/services/zpsx/cloudconnector2.svc" />
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

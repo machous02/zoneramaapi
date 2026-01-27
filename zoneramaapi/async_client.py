@@ -7,7 +7,7 @@ from zoneramaapi.mixins.photo import AsyncPhotoMixin
 from zoneramaapi.mixins.tab import AsyncTabMixin
 from zoneramaapi.models.aliases import AccountID
 from zoneramaapi.zeep.async_ import ZeepAsyncClients
-from zoneramaapi.zeep.common import AsyncServiceProxy, raise_for_error
+from zoneramaapi.zeep.common import AsyncServiceProxy
 
 
 class ZoneramaAsyncClient(
@@ -75,3 +75,7 @@ class ZoneramaAsyncClient(
     @property
     def _data_service(self) -> AsyncServiceProxy:  # type: ignore
         return self._zeep.data.service  # type: ignore
+
+    @property
+    def _zpsx_service(self) -> AsyncServiceProxy:  # type: ignore
+        return self._zeep.zpsx.service  # type: ignore
