@@ -5,6 +5,7 @@ from zoneramaapi.models.aliases import AccountID, AlbumID, TabID
 from zoneramaapi.models.licence import Licence
 from zoneramaapi.models.metadata import Metadata
 from zoneramaapi.models.alt_stream import AltStream
+from zoneramaapi.models.enums import MediaType
 from zoneramaapi.models.utils import map_key, map_value
 
 FIELD_MAP = {
@@ -38,7 +39,7 @@ class Photo:
     protected: bool | None
     longitude: float | None
     latitude: float | None
-    media_type: int
+    media_type: MediaType
     page_url: str
     image_url: str
     image_pattern_url: str
@@ -80,12 +81,14 @@ class Photo:
                 mapped_data["metadata"].__values__
             )
 
-        print(mapped_data["alt_streams"]["AltStream"])
         if "alt_streams" in mapped_data:
             mapped_data["alt_streams"] = [
                 AltStream.from_api(stream.__values__)
                 for stream in mapped_data["alt_streams"]["AltStream"]
             ]
+
+        if "media_type" in mapped_data:
+            mapped_data["media_type"] = MediaType(mapped_data["media_type"])
 
         return cls(**mapped_data)
 

@@ -6,6 +6,7 @@ from zoneramaapi.mixins.base import AsyncBaseMixin, BaseMixin
 from zoneramaapi.mixins.utils import load_image_base64
 from zoneramaapi.models.aliases import AlbumID, PhotoID
 from zoneramaapi.models.photo import Photo
+from zoneramaapi.models.video import Video
 from zoneramaapi.zeep.common import raise_for_error
 
 
@@ -109,7 +110,10 @@ class PhotoMixin(BaseMixin):
         if response.Result is None:
             return []
 
-        return [Photo.from_api(photo.__values__, timezone=self.timezone) for photo in response.Result.Photo]
+        return [
+            Photo.from_api(photo.__values__, timezone=self.timezone)
+            for photo in response.Result.Photo
+        ]
 
     def copy_photos(
         self, ids: list[PhotoID], album_id: AlbumID
@@ -215,6 +219,25 @@ class PhotoMixin(BaseMixin):
 
             raise_for_error(response, f"update cover of video with ID {id}")
 
+    def get_video(self, id: PhotoID, *, password: str | None = None) -> Video:
+        """Get a video object. The photo with the given ID must be a video!
+
+        Args:
+            id (PhotoID): ID of the video.
+            password (str | None, optional): Password to optionally unlock the video before getting. Defaults to None.
+
+        Returns:
+            Video: Video object.
+        """
+        if password is not None:
+            self.unlock_photo(id, password)
+
+        response = self._zpsx_service.GetVideo(id)
+
+        raise_for_error(response, f"get video with ID {id}")
+
+        return Video.from_api(response.Result.__values__)
+
 
 class AsyncPhotoMixin(AsyncBaseMixin):
     unlock_album: Callable
@@ -316,7 +339,10 @@ class AsyncPhotoMixin(AsyncBaseMixin):
         if response.Result is None:
             return []
 
-        return [Photo.from_api(photo.__values__, timezone=self.timezone) for photo in response.Result.Photo]
+        return [
+            Photo.from_api(photo.__values__, timezone=self.timezone)
+            for photo in response.Result.Photo
+        ]
 
     async def copy_photos(
         self, ids: list[PhotoID], album_id: AlbumID

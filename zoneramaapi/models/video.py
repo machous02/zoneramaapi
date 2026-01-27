@@ -20,7 +20,7 @@ class Video:
         if "streams" in mapped_data:
             mapped_data["streams"] = [
                 VideoStream.from_api(stream.__values__)
-                for stream in mapped_data["streams"]
+                for stream in mapped_data["streams"]["VideoStream"]
             ]
 
         return cls(**mapped_data)

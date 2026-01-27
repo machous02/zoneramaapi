@@ -15,6 +15,11 @@ class AlbumType(str, Enum):
     UNCOMPLETE_ALBUM_GUEST = "UncompleteAlbumGuest"
 
 
+class MediaType(int, Enum):
+    IMAGE = 1
+    VIDEO = 2
+
+
 class VideoState(str, Enum):
     IN_QUEUE = "InQueue"
     PROCESSING = "Processing"
