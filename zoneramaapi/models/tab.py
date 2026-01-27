@@ -51,6 +51,7 @@ class Tab:
                 - Child album secondary cover photo change
         type: 'Normal' for a typical tab.
         page_url: URL for web access.
+        sorting: Current sorting order of child albums within the tab.
     """
 
     id: TabID
@@ -65,6 +66,7 @@ class Tab:
     changed_at: datetime | None
     type: str
     page_url: str
+    sorting: str
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Tab:

@@ -54,7 +54,7 @@ class TabMixin(BaseMixin):
         Returns:
             OrderedDict: Dictionary with info about the tab.
         """
-        response = self._data_service.GetTab(id)
+        response = self._zpsx_service.GetTab(id)
 
         raise_for_error(response, f"get tab with ID {id}")
 
@@ -70,7 +70,7 @@ class TabMixin(BaseMixin):
         Returns:
             list[OrderedDict]: A list of dictionaries with info about the tab.
         """
-        response = self._data_service.GetTabs(id)
+        response = self._zpsx_service.GetTabs(id)
 
         raise_for_error(response, f"get tabs for account with ID {id}")
 
@@ -171,7 +171,7 @@ class AsyncTabMixin(AsyncBaseMixin):
         Returns:
             OrderedDict: Dictionary with info about the tab.
         """
-        response = await self._data_service.GetTab(id)
+        response = await self._zpsx_service.GetTab(id)
 
         raise_for_error(response, f"get tab with ID {id}")
 
@@ -187,7 +187,7 @@ class AsyncTabMixin(AsyncBaseMixin):
         Returns:
             list[OrderedDict]: A list of dictionaries with info about the tab.
         """
-        response = await self._data_service.GetTabs(id)
+        response = await self._zpsx_service.GetTabs(id)
 
         raise_for_error(response, f"get tabs for account with ID {id}")
 

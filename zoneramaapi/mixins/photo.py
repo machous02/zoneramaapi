@@ -81,7 +81,7 @@ class PhotoMixin(BaseMixin):
         if password is not None:
             self.unlock_photo(id, password)
 
-        response = self._data_service.GetPhoto(id)
+        response = self._zpsx_service.GetPhoto(id)
 
         raise_for_error(response, f"get photo with ID {id}")
 
@@ -102,7 +102,7 @@ class PhotoMixin(BaseMixin):
         if password is not None:
             self.unlock_album(id, password)
 
-        response = self._data_service.GetPhotos(id)
+        response = self._zpsx_service.GetPhotos(id)
 
         raise_for_error(response, f"get photos in album with ID {id}")
 
@@ -288,7 +288,7 @@ class AsyncPhotoMixin(AsyncBaseMixin):
         if password is not None:
             await self.unlock_photo(id, password)
 
-        response = await self._data_service.GetPhoto(id)
+        response = await self._zpsx_service.GetPhoto(id)
 
         raise_for_error(response, f"get photo with ID {id}")
 
@@ -309,7 +309,7 @@ class AsyncPhotoMixin(AsyncBaseMixin):
         if password is not None:
             self.unlock_album(id, password)
 
-        response = await self._data_service.GetPhotos(id)
+        response = await self._zpsx_service.GetPhotos(id)
 
         raise_for_error(response, f"get photos in album with ID {id}")
 

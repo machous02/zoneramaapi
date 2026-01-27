@@ -86,6 +86,10 @@ class Album:
         comments: ???
         browse: ???
         like: ???
+        licence: A licence object associated with the album.
+        sorting: Current photo sorting order in the album.
+        watermark_text: Optional text used for watermarking photos.
+        watermark_type: ???
     """
     id: AlbumID
     parent_id: int | None
@@ -123,6 +127,10 @@ class Album:
     comments: int
     browse: int
     like: int
+    licence: dict
+    sorting: str
+    watermark_text: str | None
+    watermark_type: int
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Album:

@@ -70,31 +70,11 @@ class AlbumMixin(BaseMixin):
         if password is not None:
             self.unlock_album(id, password)
 
-        response = self._data_service.GetAlbum(id)
+        response = self._zpsx_service.GetAlbum(id)
 
         raise_for_error(response, f"get album with ID {id}")
 
         return Album.from_api(response.Result.__values__, timezone=self.timezone)
-
-    def get_albums_in_account(self, id: AccountID) -> list[Album]:
-        """Get a list of dictionaries containing various information
-        about all albums of the user with the given ID.
-
-        Args:
-            id (AccountID): A Zonerama account ID.
-
-        Returns:
-            list[Album]: A list of Album objects with info about the albums.
-        """
-        response = self._data_service.GetAlbums(id)
-
-        raise_for_error(response, f"get albums in account with ID {id}")
-
-        # When there are no albums, the API returns None
-        if response.Result is None:
-            return []
-
-        return [Album.from_api(album.__values__, timezone=self.timezone) for album in response.Result.Album]
 
     def get_albums_in_tab(self, id: TabID) -> list[Album]:
         """Get a list of dictionaries containing various information
@@ -106,7 +86,7 @@ class AlbumMixin(BaseMixin):
         Returns:
             list[Album]: A list of Album objects with info about the albums.
         """
-        response = self._data_service.GetAlbumsInTab(id)
+        response = self._zpsx_service.GetAlbumsInTab(id)
 
         raise_for_error(response, f"get albums in tab with ID {id}")
 
@@ -246,31 +226,11 @@ class AsyncAlbumMixin(AsyncBaseMixin):
         if password is not None:
             await self.unlock_album(id, password)
 
-        response = await self._data_service.GetAlbum(id)
+        response = await self._zpsx_service.GetAlbum(id)
 
         raise_for_error(response, f"get album with ID {id}")
 
         return Album.from_api(response.Result.__values__, timezone=self.timezone)
-
-    async def get_albums_in_account(self, id: AccountID) -> list[Album]:
-        """Get a list of dictionaries containing various information
-        about all albums of the user with the given ID.
-
-        Args:
-            id (AccountID): A Zonerama account ID.
-
-        Returns:
-            list[Album]: A list of Album objects with info about the albums.
-        """
-        response = await self._data_service.GetAlbums(id)
-
-        raise_for_error(response, f"get albums in account with ID {id}")
-
-        # When there are no albums, the API returns None
-        if response.Result is None:
-            return []
-
-        return [Album.from_api(album.__values__, timezone=self.timezone) for album in response.Result.Album]
 
     async def get_albums_in_tab(self, id: TabID) -> list[Album]:
         """Get a list of dictionaries containing various information
@@ -282,7 +242,7 @@ class AsyncAlbumMixin(AsyncBaseMixin):
         Returns:
             list[Album]: A list of Album objects with info about the albums.
         """
-        response = await self._data_service.GetAlbumsInTab(id)
+        response = await self._zpsx_service.GetAlbumsInTab(id)
 
         raise_for_error(response, f"get albums in tab with ID {id}")
 

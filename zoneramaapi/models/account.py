@@ -63,6 +63,7 @@ class Account:
         size (int): Current total storage used (typically in bytes).
         likes (int): Total number of 'likes' this gallery received.
     """
+
     id: AccountID
     zoner_account_id: int
     email: str
@@ -86,7 +87,6 @@ class Account:
     photos: int
     size: int
     likes: int
-
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Account:

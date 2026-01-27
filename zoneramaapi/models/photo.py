@@ -11,7 +11,6 @@ FIELD_MAP = {
     "Inserted": "created_at",
     "Changed": "changed_at",
     "Pwd": "password",
-    "Public": "is_public",
     "Changed": "changed_at",
     "PathOfID": "path_of_id",
     "MD5Hash": "MD5",
@@ -60,6 +59,8 @@ class Photo:
     metadata: dict
     licence: dict
     MD5: str
+    alt_streams: list[dict]
+    placeholder: bool
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Photo:

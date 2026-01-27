@@ -65,7 +65,7 @@ class AccountMixin(BaseMixin):
         Returns:
             OrderedDict: Dictionary with info about the account.u
         """
-        response = self._data_service.GetAccount(
+        response = self._zpsx_service.GetAccount(
             self.logged_in_as if id is None else id
         )
 
@@ -175,7 +175,7 @@ class AsyncAccountMixin(AsyncBaseMixin):
         Returns:
             OrderedDict: Dictionary with info about the account.u
         """
-        response = await self._data_service.GetAccount(
+        response = await self._zpsx_service.GetAccount(
             self.logged_in_as if id is None else id
         )
 
