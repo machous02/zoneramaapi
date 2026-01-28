@@ -7,6 +7,7 @@ from zoneramaapi.models.metadata import Metadata
 from zoneramaapi.models.alt_stream import AltStream
 from zoneramaapi.models.enums import MediaType
 from zoneramaapi.models.utils import map_key, map_value
+from zoneramaapi.errors import ZoneramaError
 
 FIELD_MAP = {
     "ID": "id",
@@ -65,6 +66,16 @@ class Photo:
     MD5: str
     alt_streams: list[AltStream]
     placeholder: bool
+
+    @property
+    def available_formats(self) -> dict[str, AltStream]:
+        if self.media_type == MediaType.VIDEO:
+            raise ZoneramaError(
+                "available_formats is meant to be used for images only. For videos, use the Video class."
+            )
+        return {stream.name: stream for stream in self.alt_streams} | {
+            "jpg": AltStream(name="jpg", size=self.size, url=self.image_url)
+        }
 
     @classmethod
     def from_api(cls, data: dict, *, timezone: tzinfo | None = None) -> Photo:
