@@ -1,10 +1,12 @@
-from pathlib import Path
-
 import httpx
 from zeep import AsyncClient
 from zeep.transports import AsyncTransport
 
-from zoneramaapi._constants import APISERVICE_WSDL_URL, DATASERVICE_WSDL_URL
+from zoneramaapi._constants import (
+    APISERVICE_WSDL_URL,
+    DATASERVICE_WSDL_URL,
+    ZPSX_WSDL_PATH,
+)
 
 
 class ZeepAsyncClients:
@@ -30,7 +32,7 @@ class ZeepAsyncClients:
         )
 
         self.zpsx = AsyncClient(
-            wsdl=str(Path(__file__).parent / "wsdl" / "zpsx.wsdl"),
+            wsdl=ZPSX_WSDL_PATH,
             transport=self._transport,
         )
 

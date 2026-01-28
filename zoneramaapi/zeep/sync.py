@@ -1,10 +1,12 @@
-from pathlib import Path
-
 import requests
 from zeep import Client
 from zeep.transports import Transport
 
-from zoneramaapi._constants import APISERVICE_WSDL_URL, DATASERVICE_WSDL_URL
+from zoneramaapi._constants import (
+    APISERVICE_WSDL_URL,
+    DATASERVICE_WSDL_URL,
+    ZPSX_WSDL_PATH,
+)
 
 
 class ZeepSyncClients:
@@ -30,7 +32,7 @@ class ZeepSyncClients:
         )
 
         self.zpsx = Client(
-            wsdl=str(Path(__file__).parent / "wsdl" / "zpsx.wsdl"),
+            wsdl=ZPSX_WSDL_PATH,
             transport=self._transport,
         )
 

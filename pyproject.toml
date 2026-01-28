@@ -1,16 +1,13 @@
 [project]
 name = "zoneramaapi"
-version = "0.4.0"
+version = "0.6.1"
 description = "A Python client for the Zonerama API."
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = [
-    "httpx>=0.28.1",
-    "zeep[async]>=4.3.2",
-]
+dependencies = ["httpx>=0.28.1", "zeep[async]>=4.3.2"]
 
 [dependency-groups]
-dev = [
-    "dotenv>=0.9.9",
-    "pytest>=9.0.2",
-]
+dev = ["dotenv>=0.9.9", "pytest>=9.0.2"]
+
+[tool.setuptools.package-data]
+"zoneramaapi.zeep" = ["wsdl/*.wsdl"]
