@@ -451,3 +451,22 @@ class AsyncPhotoMixin(AsyncBaseMixin):
             )
 
             raise_for_error(response, f"update cover of video with ID {id}")
+
+    async def get_video(self, id: PhotoID, *, password: str | None = None) -> Video:
+        """Get a video object. The photo with the given ID must be a video!
+
+        Args:
+            id (PhotoID): ID of the video.
+            password (str | None, optional): Password to optionally unlock the video before getting. Defaults to None.
+
+        Returns:
+            Video: Video object.
+        """
+        if password is not None:
+            await self.unlock_photo(id, password)
+
+        response = await self._zpsx_service.GetVideo(id)
+
+        raise_for_error(response, f"get video with ID {id}")
+
+        return Video.from_api(response.Result.__values__)
