@@ -24,6 +24,54 @@ FIELD_MAP = {
 
 @dataclass(slots=True)
 class Photo:
+    """
+    Represents a photo (image or video) on Zonerama.
+
+    Attributes:
+        id: Unique identifier for the photo.
+        album_id: Identifier of the album containing the photo.
+        account_id: Identifier of the photo's owner.
+        name: The display name of the photo.
+        created_at: Timestamp of when the photo was created in Zonerama.
+        changed_at: Timestamp of the last modification.
+        text: Optional description text for the photo.
+        password: Optional password string used to access the photo if protected.
+        secret: A unique token used for access when the tab is hidden.
+        public_list: ???
+        path_of_id: ???
+        path_of_name: ???
+        path_level: ???
+        protected: ???
+        longitude: Longitude coordinate where the photo was taken.
+        latitude: Latitude coordinate where the photo was taken.
+        media_type: The type of media (image or video).
+        page_url: URL for web access.
+        image_url: ???
+        image_pattern_url: ???
+        original_image_url: URL of the "original" jpeg image.
+        is_password_protected: Flag indicating if a password is required to view the photo.
+        is_private: ???
+        is_protected: ???
+        is_public: ???
+        is_secret: ???
+        width: Width of the photo in pixels.
+        height: Height of the photo in pixels.
+        size: ???
+        timestamp: Timestamp of when the photo was taken.
+        rotate_flip: ???
+        browse: ???
+        comments: ???
+        like: ???
+        score_sum: ???
+        score_count: ???
+        score: ???
+        metadata: Metadata object containing some photographic metadata.
+        licence: Licence object containing licensing information.
+        MD5: MD5 hash of the photo. Does not work properly for raw files.
+        alt_streams: A list of alternative streams (different formats).
+        placeholder: Whether this is a placeholder photo (used during upload and processing).
+    """
+
     id: TabID
     album_id: AlbumID
     account_id: AccountID
@@ -74,7 +122,7 @@ class Photo:
                 "available_formats is meant to be used for images only. For videos, use the Video class."
             )
         return {stream.name: stream for stream in self.alt_streams} | {
-            "jpg": AltStream(name="jpg", size=self.size, url=self.image_url)
+            "jpg": AltStream(name="jpg", size=self.size, url=self.original_image_url)
         }
 
     @classmethod
