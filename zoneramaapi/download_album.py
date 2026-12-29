@@ -4,6 +4,7 @@ import re
 from io import BytesIO
 from pathlib import Path
 
+import anyio
 from httpx import AsyncClient
 
 from zoneramaapi._constants import ZIP_DOWNLOAD_URL, ZIP_READY_URL, ZIP_REQUEST_URL
@@ -167,5 +168,7 @@ async def download_album(
     filename = await download_zip(client, zip_id, io)
 
     destination_dir.mkdir(parents=True, exist_ok=True)
-    with open(destination_dir / f"{album_id} | {filename}", "wb") as f:
-        f.write(io.getbuffer())
+    async with await anyio.open_file(
+        destination_dir / f"{album_id} | {filename}", "wb"
+    ) as f:
+        await f.write(io.getbuffer())

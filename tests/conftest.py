@@ -1,10 +1,13 @@
-import pytest
 from unittest.mock import Mock
+
+import pytest
+
 
 class DummyResponse:
     def __init__(self, success=True, result=None):
         self.Success = success
         self.Result = result
+
 
 @pytest.fixture
 def zeep_service():
@@ -12,6 +15,7 @@ def zeep_service():
     service.Login = Mock()
     service.Logout = Mock()
     return service
+
 
 @pytest.fixture
 def zeep_clients(zeep_service):

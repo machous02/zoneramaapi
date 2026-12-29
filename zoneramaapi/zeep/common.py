@@ -1,4 +1,3 @@
-from zeep.proxy import ServiceProxy, AsyncServiceProxy
 from zoneramaapi.errors import ZoneramaError
 
 

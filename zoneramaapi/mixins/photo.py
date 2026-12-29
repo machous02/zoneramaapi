@@ -1,6 +1,6 @@
 from asyncio import to_thread
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from zoneramaapi.mixins.base import AsyncBaseMixin, BaseMixin
 from zoneramaapi.mixins.utils import load_image_base64

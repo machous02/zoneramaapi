@@ -74,7 +74,10 @@ class TabMixin(BaseMixin):
 
         raise_for_error(response, f"get tabs for account with ID {id}")
 
-        return [Tab.from_api(tab.__values__, timezone=self.timezone) for tab in response.Result.Tab]
+        return [
+            Tab.from_api(tab.__values__, timezone=self.timezone)
+            for tab in response.Result.Tab
+        ]
 
     def update_tab(
         self,
@@ -191,7 +194,10 @@ class AsyncTabMixin(AsyncBaseMixin):
 
         raise_for_error(response, f"get tabs for account with ID {id}")
 
-        return [Tab.from_api(tab.__values__, timezone=self.timezone) for tab in response.Result.Tab]
+        return [
+            Tab.from_api(tab.__values__, timezone=self.timezone)
+            for tab in response.Result.Tab
+        ]
 
     async def update_tab(
         self,

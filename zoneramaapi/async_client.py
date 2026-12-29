@@ -1,13 +1,14 @@
 import datetime
 from hashlib import sha256
 
+from zeep.proxy import AsyncServiceProxy
+
 from zoneramaapi.mixins.account import AsyncAccountMixin
 from zoneramaapi.mixins.album import AsyncAlbumMixin
 from zoneramaapi.mixins.photo import AsyncPhotoMixin
 from zoneramaapi.mixins.tab import AsyncTabMixin
 from zoneramaapi.models.aliases import AccountID
 from zoneramaapi.zeep.async_ import ZeepAsyncClients
-from zoneramaapi.zeep.common import AsyncServiceProxy
 
 
 class ZoneramaAsyncClient(
@@ -28,7 +29,6 @@ class ZoneramaAsyncClient(
 
     async def __aexit__(self, *_):
         await self.close()
-        return
 
     async def close(self):
         if self.logged_in:

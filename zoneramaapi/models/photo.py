@@ -1,13 +1,13 @@
 from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
+from zoneramaapi.errors import ZoneramaError
 from zoneramaapi.models.aliases import AccountID, AlbumID, TabID
-from zoneramaapi.models.licence import Licence
-from zoneramaapi.models.metadata import Metadata
 from zoneramaapi.models.alt_stream import AltStream
 from zoneramaapi.models.enums import MediaType
+from zoneramaapi.models.licence import Licence
+from zoneramaapi.models.metadata import Metadata
 from zoneramaapi.models.utils import map_key, map_value
-from zoneramaapi.errors import ZoneramaError
 
 FIELD_MAP = {
     "ID": "id",
@@ -16,7 +16,6 @@ FIELD_MAP = {
     "Inserted": "created_at",
     "Changed": "changed_at",
     "Pwd": "password",
-    "Changed": "changed_at",
     "PathOfID": "path_of_id",
     "MD5Hash": "MD5",
 }

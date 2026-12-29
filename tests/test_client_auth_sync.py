@@ -1,6 +1,8 @@
 from hashlib import sha256
-from zoneramaapi.client import ZoneramaClient
+
 from tests.conftest import DummyResponse
+from zoneramaapi.client import ZoneramaClient
+
 
 def test_login_success(monkeypatch, zeep_clients):
     client = ZoneramaClient()
@@ -9,8 +11,7 @@ def test_login_success(monkeypatch, zeep_clients):
     monkeypatch.setattr(client, "_zeep", zeep_clients)
 
     zeep_clients.api.service.Login.return_value = DummyResponse(
-        success=True,
-        result=1234
+        success=True, result=1234
     )
 
     ok = client.login("user", "password")
@@ -20,17 +21,16 @@ def test_login_success(monkeypatch, zeep_clients):
     assert client.logged_in_as == 1234
 
     zeep_clients.api.service.Login.assert_called_once_with(
-        "user",
-        sha256(b"password").hexdigest()
+        "user", sha256(b"password").hexdigest()
     )
+
 
 def test_login_failure(monkeypatch, zeep_clients):
     client = ZoneramaClient()
     monkeypatch.setattr(client, "_zeep", zeep_clients)
 
     zeep_clients.api.service.Login.return_value = DummyResponse(
-        success=False,
-        result=None
+        success=False, result=None
     )
 
     ok = client.login("user", "wrong")
@@ -38,6 +38,7 @@ def test_login_failure(monkeypatch, zeep_clients):
     assert ok is False
     assert client.logged_in is False
     assert client.logged_in_as is None
+
 
 def test_logout_success(monkeypatch, zeep_clients):
     client = ZoneramaClient()
@@ -55,6 +56,7 @@ def test_logout_success(monkeypatch, zeep_clients):
 
     zeep_clients.api.service.Logout.assert_called_once()
 
+
 def test_logout_not_logged_in(monkeypatch, zeep_clients):
     client = ZoneramaClient()
     monkeypatch.setattr(client, "_zeep", zeep_clients)
@@ -63,6 +65,7 @@ def test_logout_not_logged_in(monkeypatch, zeep_clients):
 
     assert ok is False
     zeep_clients.api.service.Logout.assert_not_called()
+
 
 def test_context_manager_closes(monkeypatch, zeep_clients):
     client = ZoneramaClient()

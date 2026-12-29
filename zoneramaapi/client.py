@@ -1,12 +1,13 @@
 import datetime
 from hashlib import sha256
 
+from zeep.proxy import ServiceProxy
+
 from zoneramaapi.mixins.account import AccountMixin
 from zoneramaapi.mixins.album import AlbumMixin
 from zoneramaapi.mixins.photo import PhotoMixin
 from zoneramaapi.mixins.tab import TabMixin
 from zoneramaapi.models.aliases import AccountID
-from zoneramaapi.zeep.common import ServiceProxy
 from zoneramaapi.zeep.sync import ZeepSyncClients
 
 
@@ -26,7 +27,6 @@ class ZoneramaClient(AccountMixin, AlbumMixin, PhotoMixin, TabMixin):
 
     def __exit__(self, *_):
         self.close()
-        return
 
     def close(self):
         if self.logged_in:

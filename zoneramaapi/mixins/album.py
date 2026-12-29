@@ -1,6 +1,6 @@
 from zoneramaapi.mixins.base import AsyncBaseMixin, BaseMixin
 from zoneramaapi.models.album import Album
-from zoneramaapi.models.aliases import AccountID, AlbumID, PhotoID, TabID
+from zoneramaapi.models.aliases import AlbumID, PhotoID, TabID
 from zoneramaapi.zeep.common import raise_for_error
 
 
@@ -94,7 +94,10 @@ class AlbumMixin(BaseMixin):
         if response.Result is None:
             return []
 
-        return [Album.from_api(album.__values__, timezone=self.timezone) for album in response.Result.Album]
+        return [
+            Album.from_api(album.__values__, timezone=self.timezone)
+            for album in response.Result.Album
+        ]
 
     def unlock_album(self, id: AlbumID, password: str) -> None:
         """This method is meant to be called prior to accessing an album protected by a password.
@@ -250,7 +253,10 @@ class AsyncAlbumMixin(AsyncBaseMixin):
         if response.Result is None:
             return []
 
-        return [Album.from_api(album.__values__, timezone=self.timezone) for album in response.Result.Album]
+        return [
+            Album.from_api(album.__values__, timezone=self.timezone)
+            for album in response.Result.Album
+        ]
 
     async def unlock_album(self, id: AlbumID, password: str) -> None:
         """This method is meant to be called prior to accessing an album protected by a password.

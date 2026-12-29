@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 
 from zoneramaapi.models.enums import VideoState
-from zoneramaapi.models.video_stream import VideoStream
 from zoneramaapi.models.utils import map_key, map_value
+from zoneramaapi.models.video_stream import VideoStream
 
 FIELD_MAP = {}
 
