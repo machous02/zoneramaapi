@@ -15,9 +15,11 @@ from zoneramaapi import ZoneramaClient
 
 with ZoneramaClient() as client:
     client.login("username", "password")
-    albums = client.get_albums_in_account(client.logged_in_as)
-    for album in albums:
-        print(album.name)
+    tabs = client.get_tabs(client.logged_in_as)
+    for tab in tabs:
+        albums = client.get_albums_in_tab(tab.id)
+        for album in albums:
+            print(album.name)
 ```
 
 ### ZIP album downloader
